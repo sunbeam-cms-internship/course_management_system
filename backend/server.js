@@ -6,20 +6,20 @@ async function startServer() {
     try {
         await getPool();
         const server = app.listen(PORT, () => {
-            console.log(`Server running on http://localhost:${PORT}`);
+            console.log(`server running on http://localhost:${PORT}`);
         });
         let shuttingDown = false;
         const shutdown = async (signal) => {
             if (shuttingDown) return;
             shuttingDown = true;
-            console.log(`${signal} received. Shutting down gracefully...`);
+            console.log(`Shutting down gracefully...`);
             server.close(async () => {
                 try {
                     await closePool();
-                    console.log('Database pool closed');
+                    console.log('database pool closed');
                     process.exit(0);
                 } catch (err) {
-                    console.error('Error closing database pool:', err.message);
+                    console.error('error closing database pool:', err.message);
                     process.exit(1);
                 }
             });
@@ -27,7 +27,7 @@ async function startServer() {
         process.on('SIGINT', () => shutdown('SIGINT'));
         process.on('SIGTERM', () => shutdown('SIGTERM'));
     } catch (error) {
-        console.error('Failed to start server:', error.message);
+        console.error('failed to start server:', error.message);
         process.exit(1);
     }
 }
